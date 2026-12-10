@@ -10,5 +10,6 @@ if(!process.env.JWTSECRET){
 }
 
 export const config = {
-    MONGODB_URI : process.env.MONGODB
+    MONGODB_URI : process.env.MONGODB,
+    JWTSECRET:process.env.JWTSECRET
 }

@@ -1,37 +1,71 @@
 
-import User from "../models/user.model";
+import { config } from "../config/config.js";
+import User from "../models/user.model.js";
 import jwt from 'jsonwebtoken'
 
-async function createToken(user,res){
+async function createToken(user, res, message) {
+    const token = jwt.sign({
+        id: user._id
+    },
+        config.JWTSECRET,
+        {
+            expiresIn: "7d"
+        })
+
+    res.cookie("token", token)
+
+    res.status(200).json({
+        message,
+        success: true,
+        user: {
+            id: user._id,
+            email: user.email,
+            contact: user.contact,
+            fullName: user.fullName,
+            role: user.role
+
+        }
+    })
+
 
 }
 
-export const auth = {
+const auth = {
+    signup: async (req, res) => {
+        try {
+            const { fullName, contact, email, password,isSeller } = req.body;
+            const userPresent = await User.findOne({ $or: [{ email }, { contact }] })
+            if (userPresent) {
+                return res.status(409).json({ msg: "User already Exists" })
+            }
+            const user = await User.create({ 
+                fullName, 
+                contact, 
+                email, 
+                password,
+                role:isSeller?"seller":"buyer"
 
-    signup:async(req,res)=>{
-try {
-    const {fullName,contact,email,password} = req.body;
-       const userPresent = await User.find({$or:[{email},{contact}]})
-       if(userPresent){
-       return res.status(409).json({msg:"User already Exists"})
-       }
-       await User.create({fullName,contact,email,password})
-       .then(res.status(200).json({msg:"User created success"}))
-} catch (error) {
-    console.log(error)
+             })
 
-    res.status(500).json({msg:error})
-    
-}
-        
+            createToken(user, res, "User Created successfully")
+
+        } catch (error) {
+            console.log(error)
+
+            res.status(500).json({ msg: error })
+
+        }
+
 
 
 
     },
-    login : async(req,res)=>{
-        const {email,password} = req.body;
+    login: async (req, res) => {
+        const { email, password } = req.body;
 
 
 
     },
 }
+
+export default auth;
