@@ -63,6 +63,20 @@ const auth = {
     login: async (req, res) => {
         const { email, password } = req.body;
 
+        const user = await User.findOne({email})
+
+        if(!user){
+            return res.status(400).json("Invalid email or Password")
+        }
+
+        const isValidPassword = await user.comparePassword(password)
+
+         if(!isValidPassword){
+            return res.status(400).json("Invalid Email or password")
+        }
+
+        createToken(user,res,"user Loggedin Success")
+
 
 
     },

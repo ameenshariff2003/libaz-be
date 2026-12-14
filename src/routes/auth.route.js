@@ -1,9 +1,10 @@
 import { Router } from "express";
-import { validateSignup } from "../middlewares/validators.js";
+import { validateLogin, validateSignup } from "../middlewares/validators.js";
 import auth from "../controller/auth.ctrl.js";
 
 const router = Router()
 
 router.post('/signup',validateSignup,auth.signup)
+router.post('/login',validateLogin,auth.login)
 
 export default router;
