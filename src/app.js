@@ -20,7 +20,7 @@ app.use(cookieParser())
 
 db()
 
-app.use("/",router)
+app.use("/api",router)
 
 
 
