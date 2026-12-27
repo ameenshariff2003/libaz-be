@@ -16,11 +16,21 @@ if(!process.env.GOOGLE_CLIENT_SECRET){
     throw new Error("google cred missing from env");
     
 }
+if(!process.env.GOOGLE_REDIRECTURL){
+    throw new Error("google redirect uri missing from env");
+    
+}
+if(!process.env.CLIENTURI){
+    throw new Error("google redirect uri missing from env");
+    
+}
 
-export const config = {
+export const config = { 
     MONGODB_URI : process.env.MONGODB,
     JWTSECRET:process.env.JWTSECRET,
     GOOGLE_CLIENT_ID:process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET:process.env.GOOGLE_CLIENT_SECRET,
+    GOOGLE_REDIRECTURL:process.env.GOOGLE_REDIRECTURL,
+    CLIENTURI:process.env.CLIENTURI
 
 }

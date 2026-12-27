@@ -80,6 +80,32 @@ const auth = {
 
 
     },
+    googleAuth:async(req,res)=>{
+       const {id,displayName,emails,photos} = req.user;
+       const email = emails[0].value;
+       const profilepic = photos[0].value;
+
+       let user = await User.findOne({
+        email
+       })
+
+       if(!user){
+       user = await User.create({
+        email,
+        googleId:id,
+        fullName:displayName
+       })
+       }
+
+       const token = jwt.sign(
+       { id:user._id},
+        config.JWTSECRET,
+        {expiresIn:'7d'}
+    )
+    res.cookie("token",token)
+
+    res.redirect(config.CLIENTURI)
+    }
 }
 
 export default auth;
