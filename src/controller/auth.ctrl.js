@@ -5,7 +5,9 @@ import jwt from 'jsonwebtoken'
 
 async function createToken(user, res, message) {
     const token = jwt.sign({
-        id: user._id
+        id: user._id,
+        role:user.role
+
     },
         config.JWTSECRET,
         {
@@ -98,7 +100,10 @@ const auth = {
        }
 
        const token = jwt.sign(
-       { id:user._id},
+       { 
+        id:user._id,
+        role:user.role,
+    },
         config.JWTSECRET,
         {expiresIn:'7d'}
     )
