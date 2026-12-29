@@ -13,6 +13,7 @@ const upload = multer({
 
 const productRouter = express.Router()
 
+productRouter.get("/seller",authenticateSeller,product.getSellerProduct)
 productRouter.post("/",authenticateSeller,createProductValidator,upload.array("images",7),product.createProduct)
 
 export default productRouter;

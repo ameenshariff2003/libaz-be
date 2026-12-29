@@ -36,6 +36,18 @@ import { uploadImg } from "../services/storage.service.js";
         
 
     },
+
+    getSellerProduct:async(req,res)=>{
+        const seller = req.user;
+
+        const getProducts = await productModel.find({seller:seller._id})
+
+        res.status(201).json({
+            msg:"Products fetched success",
+            success:true,
+            getProducts
+        })
+    }
 }
 
 export default product
