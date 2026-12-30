@@ -27,7 +27,7 @@ import { uploadImg } from "../services/storage.service.js";
             seller:seller._id
 
         })
-
+ 
         res.status(201).json({
             msg:"Product created success",
             success:true,

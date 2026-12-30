@@ -45,4 +45,4 @@ export const config = {
     IMAGEKIT_PUBLICKEY:process.env.IMAGEKIT_PUBLIC_KEY,
     IMAGEKIT_PRIVATEKEY:process.env.IMAGEKIT_PRIVATE_KEY,
 
-}
+} 
